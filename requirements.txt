@@ -1,0 +1,29 @@
+# --- API / orchestration ---
+fastapi>=0.111
+uvicorn[standard]>=0.30
+pydantic>=2.7
+pydantic-settings>=2.3
+python-dotenv>=1.0
+
+# --- Ingestion: layout-aware parsing ---
+pymupdf>=1.24          # fast text/layout extraction
+pdfplumber>=0.11        # table extraction fallback
+unstructured[pdf]>=0.15 # layout-aware partitioning, OCR fallback
+pytesseract>=0.3.10     # OCR for scanned pages/exhibits
+
+# --- Retrieval ---
+rank-bm25>=0.2.2        # sparse lexical retrieval
+sentence-transformers>=3.0  # dense embeddings + cross-encoder reranker
+faiss-cpu>=1.8          # vector index
+
+# --- Generation ---
+anthropic>=0.34
+
+# --- Evaluation ---
+ragas>=0.1.9
+trulens-eval>=1.0.0
+
+# --- Utilities ---
+numpy>=1.26
+pandas>=2.2
+tenacity>=8.3            # retry/backoff for API + parsing calls
